@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Page Not Found — {{ vault_name }}{% endblock %}
+{% block content %}
+
+<div style="text-align: center; padding: 4rem 0;">
+  <h1 style="font-size: 4rem; color: var(--accent);">404</h1>
+  <p style="font-size: 1.2rem; color: var(--text-muted); margin: 1rem 0 2rem;">
+    This note doesn't exist (yet). It might be a dangling link — time to plant a new seed? 🌱
+  </p>
+
+  {% if all_notes %}
+  <h3 style="margin-bottom: 1rem;">Maybe you meant one of these?</h3>
+  <div class="note-grid" style="justify-content: center;">
+    {% for note in all_notes.values() %}
+    <a href="/{{ note.slug }}.html" class="note-card">
+      <h3>{{ note.title }}</h3>
+      <div class="meta">{{ note.links|length }} links</div>
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <p style="margin-top: 2rem;">
+    <a href="/index.html" class="btn">← Back to Garden</a>
+  </p>
+</div>
+
+{% endblock %}

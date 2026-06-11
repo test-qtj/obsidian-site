@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}{{ vault_name }}{% endblock %}</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<nav>
+  <a href="/index.html" class="home">🌱 {{ vault_name }}</a>
+  <div class="search-wrap">
+    <input type="text" id="search-input" placeholder="Search notes... (press /)" oninput="doSearch(this.value)">
+    <div id="search-results"></div>
+  </div>
+  <button class="btn" onclick="toggleTheme()" title="Toggle dark mode (Ctrl+T)">🌓</button>
+  <a href="/index.html" class="btn">🏠 Home</a>
+</nav>
+
+<main>
+{% block content %}{% endblock %}
+</main>
+
+<footer>
+  <p>🌿 Generated with <a href="https://github.com/yourname/obsidian-site">obsidian-site</a> — a digital garden from your Obsidian vault.</p>
+</footer>
+
+<button id="back-to-top" onclick="scrollToTop()" title="Back to top">↑</button>
+<script src="/static/app.js"></script>
+</body>
+</html>

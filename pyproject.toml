@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "obsidian-site"
+version = "1.0.0"
+description = "Turn your Obsidian vault into a beautiful static website — with backlinks, search, and dark mode."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Your Name"}]
+keywords = ["obsidian", "static-site", "markdown", "digital-garden"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+requires-python = ">=3.8"
+dependencies = [
+    "markdown>=3.5",
+    "pyyaml>=6.0",
+    "python-frontmatter>=1.0",
+    "jinja2>=3.1",
+    "pygments>=2.17",
+]
+
+[project.scripts]
+obsidian-site = "obsidian_site.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yourname/obsidian-site"
+Repository = "https://github.com/yourname/obsidian-site"
+Issues = "https://github.com/yourname/obsidian-site/issues"
+
+[tool.setuptools.packages.find]
+include = ["obsidian_site*"]

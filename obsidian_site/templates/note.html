@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ note.title }} — {{ vault_name }}{% endblock %}
+{% block content %}
+
+<article>
+  <header class="note-header">
+    <h1>{{ note.title }}</h1>
+    <div class="path">📄 {{ note.source_path }}</div>
+    {% if note.tags %}
+    <div class="tags" style="margin-top: .75rem;">
+      {% for tag in note.tags %}
+      <span class="tag">#{{ tag }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </header>
+
+  <div class="note-content">
+    {{ note.html }}
+  </div>
+</article>
+
+<!-- Backlinks -->
+<section class="links-section">
+  <h2>🔗 Links to this note</h2>
+  {% if backlinked_notes %}
+  <ul class="link-list">
+    {% for bn in backlinked_notes %}
+    <li><a href="/{{ bn.slug }}.html">{{ bn.title }}</a></li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty-hint">No backlinks yet. Link to this note from another note using <code>[[{{ note.title }}]]</code>.</p>
+  {% endif %}
+</section>
+
+<!-- Outgoing links -->
+<section class="links-section">
+  <h2>🔗 This note links to</h2>
+  {% if linked_notes %}
+  <ul class="link-list">
+    {% for ln in linked_notes %}
+    <li><a href="/{{ ln.slug }}.html">{{ ln.title }}</a></li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty-hint">No outgoing links.</p>
+  {% endif %}
+</section>
+
+{% endblock %}
